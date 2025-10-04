@@ -1,0 +1,17 @@
+$schema: "https://eaec.dev/schemas/tactic.schema.json"
+id: "tactic-01"
+name: "Stop Coding"
+intent: "Shift human effort from manual coding to orchestration/governance."
+inputs: ["problem_context", "system_constraints", "agent_capabilities"]
+process:
+  - "Specify outcomes and guardrails"
+  - "Delegate code-gen to agents"
+  - "Review with fitness functions"
+outputs: ["generated_code", "review_artifacts", "fit_reports"]
+relationships:
+  supports: ["tactic-02", "tactic-03"]
+  depends_on: []
+metrics: ["lead_time", "PR_defect_rate", "human_hours_saved"]
+validation:
+  preconditions: ["agents_available", "guardrails_defined"]
+  postconditions: ["AC_met", "CI_green"]

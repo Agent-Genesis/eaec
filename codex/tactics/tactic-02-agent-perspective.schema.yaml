@@ -1,0 +1,17 @@
+$schema: "https://eaec.dev/schemas/tactic.schema.json"
+id: "tactic-02"
+name: "Adopt Agent Perspective"
+intent: "Engineer systems around agent leverage points and interfaces."
+inputs: ["context_model", "tooling_graph", "prompt_contracts"]
+process:
+  - "Model agents as first-class components"
+  - "Define interfaces, SLAs, and evaluation"
+  - "Continuously tune based on telemetry"
+outputs: ["agent_contracts", "interface_specs", "eval_reports"]
+relationships:
+  supports: ["tactic-01", "tactic-03"]
+  depends_on: []
+metrics: ["agent_utilization", "handoff_success_rate", "eval_scores"]
+validation:
+  preconditions: ["context_contracts_exist"]
+  postconditions: ["agent_interfaces_versioned"]

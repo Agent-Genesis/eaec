@@ -1,0 +1,43 @@
+name: ci
+on:
+  push:
+    branches: ["**"]
+  pull_request: {}
+jobs:
+  lint-and-validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install linters/validators
+        run: |
+          npm i -g markdownlint-cli ajv-cli
+          python -m pip install --upgrade pip
+          python -m pip install pyyaml yamllint
+      - name: Markdown lint
+        run: markdownlint "**/*.md"
+      - name: YAML lint
+        run: yamllint -s .
+      - name: Convert YAML tactics -> JSON for AJV
+        run: |
+          python - <<'PY'
+          import yaml, json, glob, os
+          os.makedirs('tmp/json_tactics', exist_ok=True)
+          for path in glob.glob('codex/tactics/tactic-*.schema.yaml'):
+              with open(path) as f:
+                  data = yaml.safe_load(f)
+              out = 'tmp/json_tactics/' + os.path.basename(path).replace('.yaml','.json')
+              with open(out,'w') as f:
+                  json.dump(data,f)
+          print("Converted to:", os.listdir('tmp/json_tactics'))
+          PY
+      - name: JSON Schema: validate tactics
+        run: |
+          npx ajv-cli validate -s codex/tactics/_meta/tactic.schema.json -d "tmp/json_tactics/*.json" --spec=draft2020

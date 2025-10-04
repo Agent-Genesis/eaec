@@ -1,0 +1,17 @@
+$schema: "https://eaec.dev/schemas/tactic.schema.json"
+id: "tactic-03"
+name: "Template Engineering"
+intent: "Codify reusable prompts/templates/policies as versioned assets."
+inputs: ["patterns", "governance_rules", "domain_knowledge"]
+process:
+  - "Extract templates from successful runs"
+  - "Parameterize and version"
+  - "Add tests and linting"
+outputs: ["templates", "tests", "lint_reports"]
+relationships:
+  supports: ["tactic-01", "tactic-02"]
+  depends_on: []
+metrics: ["template_reuse_rate", "time_to_first_success", "error_reduction"]
+validation:
+  preconditions: ["pattern_evidence_collected"]
+  postconditions: ["templates_linked_to_metrics"]
