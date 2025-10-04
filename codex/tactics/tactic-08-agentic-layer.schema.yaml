@@ -1,0 +1,19 @@
+$schema: "https://eaec.dev/schemas/tactic.schema.json"
+id: "tactic-08"
+name: "Prioritize Agentics - The Agentic Layer (Meta-Tactic)"
+intent: "Invest majority of engineering time in agentic layer over application layer to solve problem classes"
+inputs: ["engineering_time", "problem_classes", "agentic_primitives", "leverage_opportunities"]
+process:
+  - "Allocate 50%+ engineering time to agentic layer development"
+  - "Build systems that build systems rather than one-off solutions"
+  - "Focus on agentic primitives and composed workflows"
+  - "Solve problem classes, not individual problems"
+  - "Create meta-infrastructure for autonomous operation"
+outputs: ["agentic_systems", "problem_class_solutions", "leverage_multipliers", "meta_infrastructure"]
+relationships:
+  supports: ["tactic-01", "tactic-02", "tactic-03", "tactic-04", "tactic-05", "tactic-06", "tactic-07"]
+  depends_on: []
+metrics: ["agentic_layer_time_ratio", "problem_class_coverage", "leverage_multiplication", "meta_system_effectiveness"]
+validation:
+  preconditions: ["time_allocation_defined", "agentic_primitives", "problem_classes_identified"]
+  postconditions: ["50_percent_time_invested", "systems_building_systems", "leverage_achieved"]

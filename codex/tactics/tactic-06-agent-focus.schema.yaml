@@ -1,0 +1,19 @@
+$schema: "https://eaec.dev/schemas/tactic.schema.json"
+id: "tactic-06"
+name: "Let Your Agents Focus - One Agent, One Prompt, One Purpose"
+intent: "Deploy specialized agents with focused prompts to avoid context pollution and maximize effectiveness"
+inputs: ["task_specification", "agent_context", "specialized_tools", "focus_criteria"]
+process:
+  - "Define single, clear purpose for each agent"
+  - "Provide minimal, focused context to avoid pollution"
+  - "Execute specialized prompt with dedicated tools"
+  - "Avoid multi-purpose or generalist agent patterns"
+  - "Maintain reproducible, improvable prompt design"
+outputs: ["specialized_results", "focused_execution", "context_efficiency", "agent_specializations"]
+relationships:
+  supports: ["tactic-07", "tactic-08"]
+  depends_on: ["tactic-02", "tactic-05"]
+metrics: ["context_window_efficiency", "task_success_rate", "agent_specialization_index", "focus_effectiveness"]
+validation:
+  preconditions: ["clear_purpose", "minimal_context", "specialized_tools"]
+  postconditions: ["task_completed", "context_maintained", "focus_preserved"]

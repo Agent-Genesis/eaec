@@ -1,0 +1,19 @@
+$schema: "https://eaec.dev/schemas/tactic.schema.json"
+id: "tactic-05"
+name: "Close The Loops - Always Add Feedback Loops"
+intent: "Create self-correcting systems where agents validate and correct their work autonomously"
+inputs: ["work_output", "validation_criteria", "testing_frameworks", "correction_strategies"]
+process:
+  - "Execute initial work or task completion"
+  - "Run comprehensive validation (linters, tests, end-to-end checks)"
+  - "Identify gaps, failures, or improvement opportunities"
+  - "Apply corrections and refinements automatically"
+  - "Repeat validation cycle until success criteria met"
+outputs: ["validated_work", "test_reports", "correction_logs", "closed_loop_systems"]
+relationships:
+  supports: ["tactic-06", "tactic-07"]
+  depends_on: ["tactic-01", "tactic-04"]
+metrics: ["test_coverage", "validation_success_rate", "self_correction_cycles", "feedback_loop_efficiency"]
+validation:
+  preconditions: ["testing_framework", "validation_criteria", "correction_mechanisms"]
+  postconditions: ["all_tests_passed", "work_validated", "loops_closed"]

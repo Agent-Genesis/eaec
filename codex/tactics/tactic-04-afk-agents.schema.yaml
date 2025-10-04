@@ -1,0 +1,19 @@
+$schema: "https://eaec.dev/schemas/tactic.schema.json"
+id: "tactic-04"
+name: "AFK Agents - Stay Out The Loop"
+intent: "Build autonomous systems that execute while away from keyboard using PITER Framework"
+inputs: ["github_issues", "trigger_events", "execution_environment", "review_criteria"]
+process:
+  - "Create GitHub issues with rich context (Prompt Input)"
+  - "Activate automated triggers (webhooks/cron/manual)"
+  - "Execute in isolated environment with health monitoring"
+  - "Generate PR with implementation summary (Review integration)"
+  - "Validate autonomous completion and error recovery"
+outputs: ["autonomous_prs", "execution_reports", "health_metrics", "afk_workflows"]
+relationships:
+  supports: ["tactic-05", "tactic-07"]
+  depends_on: ["tactic-01", "tactic-03"]
+metrics: ["presence_kpi", "autonomous_completion_rate", "human_touchpoints", "afk_success_ratio"]
+validation:
+  preconditions: ["github_access", "claude_code_cli", "trigger_system"]
+  postconditions: ["pr_created", "tests_passed", "autonomous_execution"]
